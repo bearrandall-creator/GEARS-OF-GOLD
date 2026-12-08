@@ -18,7 +18,7 @@ This register separates confirmed direction from choices that still require proj
 
 ## Provisional technical direction
 
-- **Unreal Engine version: 5.8.2** (confirmed by project owner). Target C++ integration and validation to this version.
+- **Unreal Engine version: 5.9** (confirmed by project owner). Target C++ integration and validation to this version.
 - Dedicated-server-ready, server-authoritative multiplayer architecture.
 - World Partition and data layers are candidates for large-world streaming, pending project/version inspection.
 - Modular robot parts and data-driven equipment configuration are preferred.
@@ -27,7 +27,7 @@ This register separates confirmed direction from choices that still require proj
 ## Must inspect before implementation
 
 - Existing Unreal project and its current folder/module structure.
-- Enabled plugins and the actual project module name/settings for Unreal Engine 5.8.2.
+- Enabled plugins and the actual project module name/settings for Unreal Engine 5.9.
 - Existing robot/character model, rig, skeleton, materials, and license/source.
 - Existing weapon or animation assets, if any.
 - Target platforms and minimum hardware.
