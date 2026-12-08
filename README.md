@@ -12,6 +12,7 @@ A full-scale multiplayer first-person shooter set in a vast, ruined modern city.
 - **Characters:** High-detail character assets targeting 24,000+ polygons at the highest LOD, with distance-based LODs and performance budgets.
 - **Animation:** Full movement, weapon handling, traversal, interactions, and cinematic transitions.
 - **Multiplayer:** Server-authoritative architecture designed around the 30-player target.
+- **Loot:** The only automatic weapon is the starter .50-caliber Desert Eagle-style sidearm (30 total rounds, 7-round magazine). Other weapons and ammunition come from randomized crates inside houses. Each standard crate contains one medkit, one random eligible firearm, and more than 80 rounds of matching ammunition; larger stacks are weighted toward automatic weapons and machine guns.
 
 ## Development rules
 
