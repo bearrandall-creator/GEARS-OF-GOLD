@@ -19,6 +19,9 @@
 - [ ] PlayerState deployment assignment replicates.
 - [ ] Character movement replicates in a networked session.
 - [ ] Drop pod stage replicates from server to clients.
+- [ ] Safe-zone phase, center, radius, and transition state replicate from server to clients.
+- [ ] Safe-zone phase timing and interpolation remain synchronized in a multi-client session.
+- [ ] Safe-zone presentation matches server state and does not control gameplay outcomes client-side.
 - [ ] Clients cannot change server-owned match or deployment state.
 - [ ] No existing project assets or settings were overwritten.
 
