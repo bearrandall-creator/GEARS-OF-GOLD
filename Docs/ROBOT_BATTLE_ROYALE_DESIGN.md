@@ -58,3 +58,11 @@ The safe area is a server-authoritative match system:
 - Whether robot chassis are purely cosmetic or have balanced gameplay traits.
 - Safe-area schedule and exact match duration.
 - Full weapon roster and per-weapon balance values.
+
+
+## Current source implementation status
+
+- A replicated safe-zone state data structure is now present in the C++ scaffold.
+- The game state exposes a server-only setter and replicates the current and next zone parameters to clients.
+- This is a networking foundation only. It does not yet move the zone, run phase timers, apply outside-zone penalties, or draw the map/world indicators.
+- The source has not been compiled against the user's Unreal project or engine version.
