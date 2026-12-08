@@ -2,7 +2,17 @@
 
 ## Intended experience
 
-A large, explorable, ruined modern city. The environment should feel dense and navigable, with a readable skyline, varied districts, recognizable landmarks, and routes through streets and buildings. The art direction is industrial and mechanical: oil staining, damaged infrastructure, exposed gears, smoke, dust, and worn surfaces. Avoid graphic gore.
+A large, explorable, ruined modern industrial city built for a 30-player robot battle royale. The environment should feel dense and navigable, with a readable skyline, varied districts, recognizable landmarks, and routes through streets and buildings. The art direction is mechanical: oil staining, damaged infrastructure, exposed gears, smoke, dust, rust, and worn metal. Avoid graphic gore.
+
+## Battle-royale map requirements
+
+- Establish a readable playable boundary and enough traversable space for 30 players to spread out during early match phases.
+- Support randomized capsule landing locations while preventing unfair clustering and unsafe arrivals.
+- Distribute house interiors and loot locations across multiple districts; avoid forcing every player toward one building.
+- Create multiple route choices between landmarks and districts.
+- Support a contracting safe area with configurable phase centers, radii, and timing.
+- Provide cover and alternate routes without making the city impossible to navigate.
+- Preserve recognizable skyline landmarks so players can orient themselves while moving with the zone.
 
 ## World layout principles
 
@@ -14,28 +24,16 @@ A large, explorable, ruined modern city. The environment should feel dense and n
 - Keep gameplay collision simpler than visual geometry where possible.
 - Make interiors intentional and navigable; do not mark a building as enterable until its entrances, floors, collision, lighting, and traversal are complete.
 
-## District brief template
-
-Each district should have a record containing:
-- District name and short identity.
-- Approximate world bounds and elevation range.
-- Main landmark(s).
-- Street and traversal connections.
-- Building types and interior-access plan.
-- Gameplay sightline notes.
-- Streaming/cell considerations.
-- Audio and lighting identity.
-- Spawn suitability and exclusion zones.
-
 ## Modular environment kit
 
 Recommended asset families:
-- Road segments, intersections, sidewalks, curbs, barriers, drains, and street markings.
+- Road segments, intersections, sidewalks, curbs, drains, barriers, and street markings.
 - Building structural modules, facade panels, windows, doors, stairs, ladders, and roof access.
 - Interior room kits: walls, floors, ceilings, door frames, stairs, utility fixtures, and props.
 - Street furniture, signage, traffic infrastructure, service equipment, and debris.
 - Industrial machinery, pipes, cables, tanks, vents, and gear assemblies.
 - Damage variants and material instances for weathering, soot, rust, and oil.
+- Robot-scale environmental interaction props, doors, consoles, charging stations, and maintenance bays.
 
 ## Unreal world technology
 
@@ -51,9 +49,9 @@ For each major asset:
 ## Deployment location requirements
 
 A candidate capsule landing point must:
-- Be inside the playable boundary.
+- Be inside the playable boundary and current deployment-eligible area.
 - Avoid blocked geometry, inaccessible interiors, kill volumes, and out-of-bounds areas.
-- Have sufficient clearance for capsule arrival and player exit.
+- Have sufficient clearance for capsule arrival and robot exit.
 - Avoid placing multiple capsules in the same exact location.
 - Support a server-side fallback if a candidate becomes invalid.
 - Be checked against other active players and reserved landing points.
@@ -62,8 +60,9 @@ A candidate capsule landing point must:
 
 - World bounds and streaming transitions behave as intended.
 - No visible gaps, floating modular pieces, or unintended overlaps.
-- Player-sized collision and traversal are validated.
+- Robot-sized collision and traversal are validated.
 - Interiors have complete entry/exit routes.
 - Navigation landmarks remain readable under gameplay lighting.
 - Spawn zones are safe and reachable.
+- Safe-zone transitions do not trap players in invalid geometry.
 - Representative areas meet the project's performance budgets.
