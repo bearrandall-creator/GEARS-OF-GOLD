@@ -1,38 +1,44 @@
 # GEARS OF GOLD
 
-A multiplayer first-person shooter set in a vast, ruined modern city. Its visual identity uses oil, machinery, gears, smoke, and industrial decay rather than graphic gore.
+A full-scale multiplayer first-person shooter set in a vast, ruined modern city. Its visual identity uses oil, machinery, gears, smoke, and industrial decay rather than graphic gore.
 
-## Core vision
+## Full-game targets
 
-- **Mode:** 30-player multiplayer.
-- **World:** A large, explorable ruined modern city.
-- **Deployment:** Each player begins in an individual orbital drop capsule, deployed to a randomized location across the map.
-- **Opening cinematic:** The player begins in space aboard a satellite. A one-person capsule is released, descends toward Earth, crashes, and the player exits.
+- **Match size:** 30 players.
+- **World:** A large, explorable ruined modern city with multiple districts, landmarks, streets, and accessible interiors.
+- **Deployment:** Each player begins in an individual orbital drop capsule, deployed to a randomized, validated location.
+- **Opening cinematic:** The player begins in space aboard a satellite. A one-person capsule is released, descends toward Earth, crash-lands, and transitions to player control.
 - **Visual direction:** Cinematic urban destruction, industrial atmosphere, oil-and-machinery visual effects.
-- **Characters:** High-detail character assets (target: 24,000+ polygons for the highest-detail model), supported by distance-based LODs and performance budgets.
+- **Characters:** High-detail character assets targeting 24,000+ polygons at the highest LOD, with distance-based LODs and performance budgets.
+- **Animation:** Full movement, weapon handling, traversal, interactions, and cinematic transitions.
+- **Multiplayer:** Server-authoritative architecture designed around the 30-player target.
 
-## Development principles
+## Development rules
 
-1. Build a stable, testable foundation before adding content.
-2. Keep multiplayer systems authoritative and designed for 30 players.
-3. Profile performance early; do not render maximum character detail at every distance.
-4. Keep gameplay effects stylized and non-graphic.
+1. Preserve the full-game scope from the beginning; implementation stages are engineering dependencies, not reductions in the intended game.
+2. Test every subsystem as quality assurance, not as a separate reduced prototype.
+3. Keep match-critical state server-authoritative.
+4. Profile performance continuously, including network and world streaming.
 5. Document assumptions and unresolved decisions instead of silently guessing.
+6. Never overwrite an existing Unreal project structure without inspecting it first.
+7. Keep generated binaries, credentials, and unlicensed assets out of Git.
 
-## Project status
+## Repository status
 
-- [x] GitHub repository connected.
-- [ ] Confirm engine and project version.
-- [ ] Audit the existing project files and assets.
-- [ ] Establish technical architecture and performance budgets.
-- [ ] Build a playable vertical slice.
+- [x] GitHub repository initialized.
+- [x] Full-scale production direction documented.
+- [ ] Confirm the exact Unreal Engine version and target platforms.
+- [ ] Connect and inspect the actual Unreal project.
+- [ ] Integrate the documented systems into the real project.
+- [ ] Run editor, multiplayer, and performance validation.
 
 ## Repository structure
 
-- `Docs/` — design and technical documentation.
-- `Source/` — game code and scripts (once the engine/project structure is confirmed).
-- `Assets/` — project-owned asset references and import notes.
+- `Docs/` — design, architecture, implementation, and QA documentation.
+- `Source/` — Unreal C++ source, added after the actual module configuration is confirmed.
+- `Content/` — Unreal assets, maps, materials, animation, UI, VFX, and audio.
+- `Config/` — project and platform configuration.
 
 ## Important
 
-The repository is the source of truth for project documentation and code. Do not commit generated binaries, private credentials, or assets without appropriate rights.
+This repository currently contains planning and technical documentation, not a completed or tested Unreal game. The actual Unreal project must be connected before project-specific code can be compiled or validated.
