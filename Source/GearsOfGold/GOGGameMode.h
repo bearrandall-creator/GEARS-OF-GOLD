@@ -14,4 +14,10 @@ public:
 
     UFUNCTION(BlueprintCallable, Category = "Gears of Gold|Deployment")
     bool AssignDeploymentLocation(APlayerState* TargetPlayer, const FVector& Location);
+
+protected:
+    virtual void BeginPlay() override;
+
+    UPROPERTY(EditDefaultsOnly, Category = "Gears of Gold|Battle Royale")
+    bool bSpawnSafeZoneController = true;
 };
