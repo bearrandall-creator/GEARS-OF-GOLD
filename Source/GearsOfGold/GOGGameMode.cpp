@@ -3,6 +3,8 @@
 #include "GOGGameState.h"
 #include "GOGPlayerController.h"
 #include "GOGPlayerState.h"
+#include "GOGSafeZoneController.h"
+#include "Engine/World.h"
 
 AGOGGameMode::AGOGGameMode()
 {
@@ -10,6 +12,19 @@ AGOGGameMode::AGOGGameMode()
     PlayerStateClass = AGOGPlayerState::StaticClass();
     PlayerControllerClass = AGOGPlayerController::StaticClass();
     DefaultPawnClass = AGOGCharacter::StaticClass();
+}
+
+void AGOGGameMode::BeginPlay()
+{
+    Super::BeginPlay();
+
+    if (HasAuthority() && bSpawnSafeZoneController && GetWorld())
+    {
+        GetWorld()->SpawnActor<AGOGSafeZoneController>(
+            AGOGSafeZoneController::StaticClass(),
+            FVector::ZeroVector,
+            FRotator::ZeroRotator);
+    }
 }
 
 bool AGOGGameMode::AssignDeploymentLocation(APlayerState* TargetPlayer, const FVector& Location)
