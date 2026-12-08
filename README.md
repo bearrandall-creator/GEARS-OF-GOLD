@@ -29,13 +29,14 @@ A full-scale multiplayer first-person shooter set in a vast, ruined modern city.
 - [x] Full-scale production direction documented.
 - [ ] Confirm the exact Unreal Engine version and target platforms.
 - [ ] Connect and inspect the actual Unreal project.
-- [ ] Integrate the documented systems into the real project.
-- [ ] Run editor, multiplayer, and performance validation.
+- [x] Prepare initial Unreal C++ source scaffold in the repository.
+- [ ] Integrate the scaffold into the actual Unreal project.
+- [ ] Compile, then run editor, multiplayer, and performance validation.
 
 ## Repository structure
 
 - `Docs/` — design, architecture, implementation, and QA documentation.
-- `Source/` — Unreal C++ source, added after the actual module configuration is confirmed.
+- `Source/` — initial Unreal C++ runtime module scaffold; reconcile module/version settings with the actual project before integration.
 - `Content/` — Unreal assets, maps, materials, animation, UI, VFX, and audio.
 - `Config/` — project and platform configuration.
 
